@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="author" content="Untree.co">
+    <link rel="shortcut icon" th:href="@{/default/favicon.png}">
+
+    <meta name="description" content="" />
+    <meta name="keywords" content="bootstrap, bootstrap4" />
+    <link href="/default1/css/style.css" rel="stylesheet" />
+
+</head>
+
+<body>
+<section th:replace="/default-customer/header"></section>
+<section layout:fragment="main-content"></section>
+<section th:replace="/default-customer/footer"></section>
+
+</body>
+
+</html>

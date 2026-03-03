@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html
+        lang="en"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{defaut-customer/layout}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add New Product</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Animate CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/default1/css/style.css}" />
+  </head>
+  <body>
+  <section layout:fragment="main-content">
+    <div class="container mt-4">
+      <!-- Page Header -->
+      <div class="row mb-4 animate__animated animate__fadeIn">
+        <div class="col-md-8">
+          <h2><i class="fas fa-plus-circle me-2 text-primary"></i>Add New Product</h2>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="#"><i class="fas fa-home"></i> Dashboard</a>
+              </li>
+              <li class="breadcrumb-item"><a th:href="@{/admin/products/list-product}">Products</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Add New</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="col-md-4 text-end">
+          <a
+            th:href="@{/admin/products/list-product}"
+            class="btn btn-outline-secondary animate__animated animate__fadeInRight"
+          >
+            <i class="fas fa-arrow-left me-1"></i> Back to Products
+          </a>
+        </div>
+      </div>
+
+      <!-- Product Form -->
+      <div class="row animate__animated animate__fadeInUp">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-body p-4">
+              <form
+                th:action="@{/admin/products/save-product}"
+                th:object="${product}"
+                method="POST"
+                class="needs-validation"
+                enctype="multipart/form-data"
+                novalidate
+              >
+                <div class="row g-4">
+                  <!-- Product Code field removed as ID is auto-generated -->
+
+                  <div class="col-md-12">
+                    <div class="mb-3">
+                      <label for="name" class="form-label">
+                        <i class="fas fa-tag me-1 text-primary"></i> Product Name
+                      </label>
+                      <input
+                        type="text"
+                        th:field="*{name}"
+                        class="form-control"
+                        id="name"
+                        placeholder="Enter product name"
+                        minlength="15"
+                        required
+                      />
+                      <div class="invalid-feedback">Tên sản phẩm phải có ít nhất 15 ký tự</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12">
+                    <div class="mb-3">
+                      <label for="description" class="form-label">
+                        <i class="fas fa-align-left me-1 text-primary"></i> Description
+                      </label>
+                      <textarea
+                        th:field="*{description}"
+                        class="form-control"
+                        id="description"
+                        rows="2"
+                        placeholder="Enter short product description"
+                        minlength="15"
+                        required
+                      ></textarea>
+                      <div class="invalid-feedback">Mô tả sản phẩm phải có ít nhất 15 ký tự</div>
+                      <small class="help-text"
+                        >Mô tả ngắn gọn cho danh sách sản phẩm (tối thiểu 15 ký tự)</small
+                      >
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="price" class="form-label">
+                        <i class="fas fa-dollar-sign me-1 text-primary"></i> Price
+                      </label>
+                      <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input
+                          type="number"
+                          th:field="*{price}"
+                          step="0.01"
+                          class="form-control"
+                          id="price"
+                          placeholder="0.00"
+                          min="0.01"
+                          required
+                        />
+                        <div class="invalid-feedback">Giá phải lớn hơn 0</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12">
+                    <div class="mb-3">
+                      <label for="imagePath" class="form-label">
+                        <i class="fas fa-image me-1 text-primary"></i> Product Image URL
+                      </label>
+                      <input
+                        type="text"
+                        th:field="*{imagePath}"
+                        class="form-control"
+                        id="imagePath"
+                        placeholder="Enter image URL or path"
+                        required
+                      />
+                      <div class="invalid-feedback">Vui lòng nhập đường dẫn hình ảnh hợp lệ</div>
+                      <small class="text-muted">Nhập đường dẫn đến hình ảnh sản phẩm</small>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12 mt-4">
+                    <hr />
+                    <div class="d-flex justify-content-between">
+                      <button type="reset" class="btn btn-outline-secondary">
+                        <i class="fas fa-undo me-1"></i> Đặt lại
+                      </button>
+                      <button type="submit" class="btn btn-primary btn-submit">
+                        <i class="fas fa-save me-1"></i> Lưu sản phẩm
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4">
+    <div class="container">
+      <div class="row">
+        <!-- About Section -->
+        <div class="col-md-4">
+          <h5 class="mb-3">About</h5>
+          <p>
+            purelite is owned and operated by Purelite Inc., a liquor company that offers the best
+            pure beer in the market today!
+          </p>
+          <p>
+            Any questions? Our email address is
+            <a href="mailto:ask@purelite.com" class="text-light">ask@purelite.com</a>
+          </p>
+          <p>Drink Responsibly.</p>
+          <p>Credits to pureliteTM</p>
+        </div>
+        <!-- Info Section -->
+        <div class="col-md-4">
+          <h5 class="mb-3">Info</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-light text-decoration-none mb-2 d-block">Search</a></li>
+            <li><a href="#" class="text-light text-decoration-none mb-2 d-block">About Us</a></li>
+            <li>
+              <a href="#" class="text-light text-decoration-none mb-2 d-block"
+              >Frequently Asked Questions</a
+              >
+            </li>
+            <li><a href="#" class="text-light text-decoration-none mb-2 d-block">Careers</a></li>
+            <li>
+              <a href="#" class="text-light text-decoration-none mb-2 d-block"
+              >Terms and Conditions</a
+              >
+            </li>
+            <li>
+              <a href="#" class="text-light text-decoration-none mb-2 d-block">Privacy Policy</a>
+            </li>
+            <li>
+              <a href="#" class="text-light text-decoration-none mb-2 d-block"
+              >Returns and Refunds Policy</a
+              >
+            </li>
+            <li>
+              <a href="#" class="text-light text-decoration-none mb-2 d-block"
+              >Shop Our Instagram</a
+              >
+            </li>
+          </ul>
+        </div>
+        <!-- Pure Lite To Section -->
+        <div class="col-md-4">
+          <h5 class="mb-3">Pure Lite To</h5>
+          <div class="row">
+            <div class="col-6 mb-3">
+              <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 1" class="img-fluid rounded" />
+              <p class="mt-2 mb-0">Ottawa, Canada</p>
+            </div>
+            <div class="col-6 mb-3">
+              <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 2" class="img-fluid rounded" />
+              <p class="mt-2 mb-0">Toronto, Canada</p>
+            </div>
+            <div class="col-6 mb-3">
+              <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 3" class="img-fluid rounded" />
+              <p class="mt-2 mb-0">Vancouver, Canada</p>
+            </div>
+            <div class="col-6 mb-3">
+              <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 4" class="img-fluid rounded" />
+              <p class="mt-2 mb-0">Montreal, Canada</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4 pt-4 border-top">
+        <p class="mb-0">&copy; 2023 Pure Lite. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Form validation
+      (function () {
+        'use strict';
+
+        // Fetch all the forms we want to apply custom Bootstrap validation styles to
+        var forms = document.querySelectorAll('.needs-validation');
+
+        // Loop over them and prevent submission
+        Array.prototype.slice.call(forms).forEach(function (form) {
+          form.addEventListener(
+            'submit',
+            function (event) {
+              if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+
+              form.classList.add('was-validated');
+            },
+            false
+          );
+        });
+
+        // Add real-time validation
+        document.getElementById('name').addEventListener('input', function () {
+          if (this.value.length < 15) {
+            this.setCustomValidity('Tên sản phẩm phải có ít nhất 15 ký tự');
+          } else {
+            this.setCustomValidity('');
+          }
+        });
+
+        document.getElementById('description').addEventListener('input', function () {
+          if (this.value.length < 15) {
+            this.setCustomValidity('Mô tả sản phẩm phải có ít nhất 15 ký tự');
+          } else {
+            this.setCustomValidity('');
+          }
+        });
+
+        document.getElementById('price').addEventListener('input', function () {
+          const price = parseFloat(this.value);
+          if (isNaN(price) || price <= 0) {
+            this.setCustomValidity('Giá phải lớn hơn 0');
+            document.querySelector('.invalid-feedback').textContent = 'Giá phải lớn hơn 0';
+          } else {
+            this.setCustomValidity('');
+          }
+        });
+      })();
+    </script>
+  </section>
+  </body>
+</html>

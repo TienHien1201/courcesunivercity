@@ -1,0 +1,503 @@
+/* Custom styles */
+body {
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  font-weight: bold;
+}
+
+main {
+  min-height: 80vh;
+}
+
+footer {
+  margin-top: auto;
+}
+
+header {
+  background-color: #000;
+  padding: 1rem 0;
+}
+
+header .navbar-brand {
+  font-size: 1.5rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+header .nav-link {
+  color: #fff;
+  margin: 0 0.5rem;
+  text-decoration: none;
+}
+
+header .nav-link:hover {
+  text-decoration: underline;
+}
+
+.custom-header {
+  background-color: #000;
+  padding: 1rem 0;
+  position: relative;
+}
+
+.custom-header .logo img {
+  height: 50px;
+}
+
+.custom-header .nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+custom-header .nav-link {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.custom-header .nav-link:hover {
+  color: #f0a500;
+}
+
+.custom-main {
+  background-color: #000;
+  color: #fff;
+  padding: 3rem 0;
+}
+
+.custom-main .main-title {
+  font-size: 4rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.custom-main .main-subtitle {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+
+.custom-main .cta-section {
+  margin-top: 3rem;
+}
+
+.custom-main .cta-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.custom-main .btn {
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: 2px solid #fff;
+  padding: 0.5rem 2rem;
+  text-transform: uppercase;
+}
+
+.custom-main .btn:hover {
+  background-color: #f0a500;
+  color: #000;
+}
+
+.custom-main .price {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+custom-main .quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.custom-main .quantity-control .btn {
+  font-size: 1.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.custom-main .quantity {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.custom-main .description {
+  font-size: 1rem;
+  margin: 1rem 0;
+}
+
+custom-main .product-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 1rem 0;
+}
+
+.custom-main .rating {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+}
+
+custom-main .rating span {
+  font-size: 1rem;
+  margin-left: 0.5rem;
+}
+
+.custom-main .bi {
+  font-size: 1.2rem;
+  margin: 0 0.1rem;
+}
+
+.custom-main h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+.custom-main p {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+.store-sale-section {
+  background-color: #000;
+  padding: 3rem 0;
+}
+
+.sale-banner {
+  position: relative;
+}
+
+.sale-banner img {
+  width: 100%;
+  height: auto;
+  opacity: 0.8;
+}
+
+.sale-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.sale-content h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.sale-content h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f0a500;
+}
+
+.sale-options {
+  margin-top: 2rem;
+}
+
+.option-box {
+  background-color: #111;
+  border: 2px solid #fff;
+  padding: 1rem 2rem;
+  text-align: center;
+  border-radius: 5px;
+}
+
+.option-box h4 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.option-box:hover {
+  background-color: #f0a500;
+  color: #000;
+  cursor: pointer;
+}
+
+.featured-beers-section {
+  padding: 2rem 0;
+}
+
+.featured-beers-section .beer-card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.featured-beers-section .beer-card img {
+  width: 120px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.featured-beers-section .beer-info {
+  margin-left: 1rem;
+}
+
+.featured-beers-section .beer-info h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.featured-beers-section .beer-info .rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.featured-beers-section .beer-info .rating i {
+  color: #f0a500;
+}
+
+.featured-beers-section .beer-info .rating span {
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.beer-card {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.beer-card img {
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.beer-card h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.beer-card .rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.beer-card .rating i {
+  color: #f0a500;
+}
+
+.beer-card .rating span {
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.highlighted-beer-section {
+  background-image: url('../imgs//mainImg//Backgroundhighlightedbeer.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: #000; /* Fallback color */
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.highlighted-title {
+  font-size: 4rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.new-badge {
+  display: inline-block;
+  background-color: #fff;
+  color: #000;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  border-radius: 50%;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.highlighted-description {
+  font-size: 1rem;
+  color: #fff;
+  max-width: 600px;
+  line-height: 1.5;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.customer-reviews-section {
+  background-color: #000;
+  padding: 3rem 0;
+  background-image: url('./imgs/mainImg/reviews-bg.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.reviews-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.review-card {
+  margin-bottom: 2rem;
+}
+
+.reviewer-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.review-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+
+.stars i {
+  color: #f0a500;
+}
+
+.review-date {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.review-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.review-divider {
+  border: 0;
+  border-top: 3px solid #fff;
+  margin: 2rem 0;
+}
+
+.newsletter-section {
+  background-color: #000;
+  padding: 3rem 0;
+  background-image: url('./imgs/mainImg/newsletter-bg.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.newsletter-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.newsletter-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.newsletter-form .form-control {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border-radius: 0;
+}
+
+.newsletter-form .form-control::placeholder {
+  color: #fff;
+  opacity: 0.8;
+}
+
+.newsletter-form .form-control:focus {
+  outline: none;
+  box-shadow: none;
+  border-color: #f0a500;
+}
+
+.newsletter-form .btn-submit {
+  background-color: #fff;
+  color: #000;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0.8rem 2rem;
+  border: none;
+  cursor: pointer;
+}
+
+.newsletter-form .btn-submit:hover {
+  background-color: #f0a500;
+  color: #000;
+}
+
+/* Footer Styles */
+footer {
+  background-color: #000 !important;
+  padding: 4rem 0 2rem !important;
+}
+
+footer h5 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+footer p {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+footer .list-unstyled li a {
+  color: #ccc;
+  transition: color 0.3s ease;
+}
+
+footer .list-unstyled li a:hover {
+  color: #f0a500;
+}
+
+footer .img-fluid {
+  transition: opacity 0.3s ease;
+}
+
+footer .img-fluid:hover {
+  opacity: 0.8;
+}
+
+footer .border-top {
+  border-color: #333 !important;
+}

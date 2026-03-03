@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html
+        lang="en"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{defaut-customer/layout}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add New Customer</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/default1/css/style.css}" />
+  </head>
+  <section layout:fragment="main-content">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="navbar-brand logo" href="#">
+        <img src="/default1/imgs/HeaderImg/Logo.png" alt="Pure Lite Logo" />
+      </a>
+      <nav>
+        <ul class="nav">
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{drinks}" href="#">Drinks</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{products/list-product}" href="#">Product</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{about}">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/contact}">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <body class="bg-light">
+    <div class="container py-5 customer-form">
+      <div class="row mb-4">
+        <div class="col">
+          <nav aria-label="breadcrumb" class="animate-appear">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="#" class="text-decoration-none"><i class="fas fa-home"></i> Home</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="#" class="text-decoration-none">Customers</a>
+              </li>
+              <li class="breadcrumb-item active" aria-current="page">Add New Customer</li>
+            </ol>
+          </nav>
+          <h2 class="page-header animate-appear">
+            <i class="fas fa-user-plus me-2"></i> Add New Customer
+          </h2>
+          <p class="text-muted animate-appear">Create a new customer profile in the system.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8 offset-md-2">
+          <div class="card mb-4 animate-appear">
+            <div class="card-header bg-white">
+              <h5 class="mb-0"><i class="fas fa-user-edit me-2"></i>Customer Information</h5>
+            </div>
+            <div class="card-body">
+              <form
+                th:action="@{/admin/customers/save-customer}"
+                th:object="${customer}"
+                method="POST"
+                class="needs-validation"
+                novalidate
+              >
+                <div class="alert alert-info mb-4">
+                  <i class="fas fa-info-circle me-2"></i> Vui lòng điền đầy đủ các trường bắt buộc.
+                </div>
+
+                <div class="form-floating mb-3">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="companyName"
+                    th:field="*{companyName}"
+                    pattern=".*[a-zA-Z].*[0-9].*|.*[0-9].*[a-zA-Z].*"
+                    required
+                  />
+                  <label for="companyName"><i class="fas fa-building me-1"></i> Company Name</label>
+                  <div class="invalid-feedback">
+                    Tên công ty không được để trống (phải chứa cả chữ và số)
+                  </div>
+                  <i class="fas fa-check-circle text-success feedback-icon"></i>
+                </div>
+
+                <div class="form-floating mb-3">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="streetAddress"
+                    th:field="*{streetAddress}"
+                    pattern=".*[a-zA-Z].*[0-9].*|.*[0-9].*[a-zA-Z].*"
+                    required
+                  />
+                  <label for="streetAddress"
+                    ><i class="fas fa-map-marker-alt me-1"></i> Street Address</label
+                  >
+                  <div class="invalid-feedback">
+                    Địa chỉ không được để trống (phải chứa cả chữ và số)
+                  </div>
+                  <i class="fas fa-check-circle text-success feedback-icon"></i>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="city"
+                        th:field="*{city}"
+                        pattern="^[a-zA-Z\s]+$"
+                        required
+                      />
+                      <label for="city"><i class="fas fa-city me-1"></i> City</label>
+                      <div class="invalid-feedback">
+                        Thành phố không được để trống (chỉ chứa chữ cái)
+                      </div>
+                      <i class="fas fa-check-circle text-success feedback-icon"></i>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="region"
+                        th:field="*{region}"
+                        required
+                      />
+                      <label for="region"><i class="fas fa-map me-1"></i> Region</label>
+                      <div class="invalid-feedback">Vùng không được để trống</div>
+                      <i class="fas fa-check-circle text-success feedback-icon"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="postalCode"
+                        th:field="*{postalCode}"
+                        pattern="[0-9]{6}"
+                        required
+                      />
+                      <label for="postalCode"
+                        ><i class="fas fa-mail-bulk me-1"></i> Postal Code</label
+                      >
+                      <div class="invalid-feedback">Mã bưu điện phải có đúng 6 chữ số</div>
+                      <i class="fas fa-check-circle text-success feedback-icon"></i>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                      <select class="form-select" id="country" th:field="*{country}" required>
+                        <option value="" selected>Select a country</option>
+                        <option value="Afghanistan">Afghanistan</option>
+                        <option value="Albania">Albania</option>
+                        <option value="Algeria">Algeria</option>
+                        <option value="Argentina">Argentina</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Austria">Austria</option>
+                        <option value="Belgium">Belgium</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="Canada">Canada</option>
+                        <option value="China">China</option>
+                        <option value="Colombia">Colombia</option>
+                        <option value="Denmark">Denmark</option>
+                        <option value="Egypt">Egypt</option>
+                        <option value="Finland">Finland</option>
+                        <option value="France">France</option>
+                        <option value="Germany">Germany</option>
+                        <option value="Greece">Greece</option>
+                        <option value="India">India</option>
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Japan">Japan</option>
+                        <option value="Malaysia">Malaysia</option>
+                        <option value="Mexico">Mexico</option>
+                        <option value="Netherlands">Netherlands</option>
+                        <option value="New Zealand">New Zealand</option>
+                        <option value="Nigeria">Nigeria</option>
+                        <option value="Norway">Norway</option>
+                        <option value="Philippines">Philippines</option>
+                        <option value="Poland">Poland</option>
+                        <option value="Portugal">Portugal</option>
+                        <option value="Russia">Russia</option>
+                        <option value="Saudi Arabia">Saudi Arabia</option>
+                        <option value="Singapore">Singapore</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="South Korea">South Korea</option>
+                        <option value="Spain">Spain</option>
+                        <option value="Sweden">Sweden</option>
+                        <option value="Switzerland">Switzerland</option>
+                        <option value="Thailand">Thailand</option>
+                        <option value="Turkey">Turkey</option>
+                        <option value="Ukraine">Ukraine</option>
+                        <option value="United Arab Emirates">United Arab Emirates</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States">United States</option>
+                        <option value="Vietnam">Vietnam</option>
+                      </select>
+                      <label for="country"><i class="fas fa-globe me-1"></i> Country</label>
+                      <div class="invalid-feedback">Vui lòng chọn quốc gia</div>
+                      <i class="fas fa-check-circle text-success feedback-icon"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                  <a
+                    th:href="@{/admin/customers/list-customer}"
+                    class="btn btn-outline-secondary me-md-2"
+                  >
+                    <i class="fas fa-times me-1"></i> Cancel
+                  </a>
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-1"></i> Save Customer
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="text-center text-muted animate-appear">
+            <small>
+              <i class="fas fa-shield-alt me-1"></i> All customer data is securely stored and
+              processed
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+      <div class="container">
+        <div class="row">
+          <!-- About Section -->
+          <div class="col-md-4">
+            <h5 class="mb-3">About</h5>
+            <p>
+              purelite is owned and operated by Purelite Inc., a liquor company that offers the best
+              pure beer in the market today!
+            </p>
+            <p>
+              Any questions? Our email address is
+              <a href="mailto:ask@purelite.com" class="text-light">ask@purelite.com</a>
+            </p>
+            <p>Drink Responsibly.</p>
+            <p>Credits to pureliteTM</p>
+          </div>
+          <!-- Info Section -->
+          <div class="col-md-4">
+            <h5 class="mb-3">Info</h5>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-light text-decoration-none mb-2 d-block">Search</a></li>
+              <li><a href="#" class="text-light text-decoration-none mb-2 d-block">About Us</a></li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Frequently Asked Questions</a
+                >
+              </li>
+              <li><a href="#" class="text-light text-decoration-none mb-2 d-block">Careers</a></li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Terms and Conditions</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Returns and Refunds Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Shop Our Instagram</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Pure Lite To Section -->
+          <div class="col-md-4">
+            <h5 class="mb-3">Pure Lite To</h5>
+            <div class="row">
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 1" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Ottawa, Canada</p>
+              </div>
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 2" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Toronto, Canada</p>
+              </div>
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 3" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Vancouver, Canada</p>
+              </div>
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 4" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Montreal, Canada</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4 pt-4 border-top">
+          <p class="mb-0">&copy; 2023 Pure Lite. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Validation Script -->
+    <script>
+      // Form validation
+      (function () {
+        'use strict';
+
+        // Fetch all forms to which we want to apply validation
+        var forms = document.querySelectorAll('.needs-validation');
+
+        // Loop over them and prevent submission
+        Array.prototype.slice.call(forms).forEach(function (form) {
+          form.addEventListener(
+            'submit',
+            function (event) {
+              if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+
+              form.classList.add('was-validated');
+            },
+            false
+          );
+        });
+
+        // Real-time validation feedback
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach((input) => {
+          input.addEventListener('blur', function () {
+            if (this.checkValidity()) {
+              this.classList.add('is-valid');
+            } else {
+              this.classList.remove('is-valid');
+            }
+          });
+        });
+      })();
+
+      // Animation for form submission
+      document.querySelector('form').addEventListener('submit', function (e) {
+        if (this.checkValidity()) {
+          const btn = document.querySelector('button[type="submit"]');
+          btn.innerHTML =
+            '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Saving...';
+          btn.disabled = true;
+        }
+      });
+    </script>
+  </section>
+  </body>
+</html>

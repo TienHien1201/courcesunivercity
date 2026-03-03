@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html
+        lang="en"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{defaut-customer/layout}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Management</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <!-- DataTables CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css"
+    />
+    <!-- Animate.css -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <!-- Custom CSS -->
+    <link th:href="@{/default1/css/style.css}" rel="stylesheet" />
+  </head>
+  <header class="custom-header">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="navbar-brand logo" href="#">
+        <img src="/default1/imgs/HeaderImg/Logo.png" alt="Pure Lite Logo" />
+      </a>
+      <nav>
+        <ul class="nav">
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{drinks}" href="#">Drinks</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{products/list-product}" href="#">Product</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{about}">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/contact}">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <body class="admin-body">
+  <section layout:fragment="main-content">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h3 class="sidebar-logo">Pure Lite</h3>
+      </div>
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/dashboard">
+            <i class="fas fa-tachometer-alt"></i>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="/customers/list-customer">
+            <i class="fas fa-users"></i>
+            Customers
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            <i class="fas fa-beer"></i>
+            Products
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            <i class="fas fa-shopping-cart"></i>
+            Orders
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            <i class="fas fa-chart-bar"></i>
+            Reports
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            <i class="fas fa-cog"></i>
+            Settings
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Content -->
+    <div class="content-wrapper">
+      <div class="content-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h1 class="content-title">Customer Management</h1>
+            <nav aria-label="breadcrumb">
+              <ol class="admin-breadcrumb breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Customer List</li>
+              </ol>
+            </nav>
+          </div>
+          <a
+            th:href="@{/admin/customers/add-customer}"
+            class="btn admin-btn-primary btn-primary animate__animated animate__pulse animate__infinite animate__slow"
+          >
+            <i class="fas fa-plus-circle me-1"></i>
+            Add New Customer
+          </a>
+        </div>
+      </div>
+
+      <!-- Customer List Card -->
+      <div class="card fade-in">
+        <div class="card-header">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+              <i class="fas fa-list me-2"></i>
+              Customer List
+            </h5>
+            <div class="d-flex align-items-center">
+              <button type="button" class="btn btn-sm btn-outline-primary me-2">
+                <i class="fas fa-file-export me-1"></i>
+                Export
+              </button>
+              <div class="dropdown">
+                <button
+                  class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                  type="button"
+                  id="filterDropdown"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <i class="fas fa-filter me-1"></i>
+                  Filter
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="filterDropdown">
+                  <li><a class="dropdown-item" href="#">All Customers</a></li>
+                  <li><a class="dropdown-item" href="#">New Customers</a></li>
+                  <li><a class="dropdown-item" href="#">Regular Customers</a></li>
+                  <li><hr class="dropdown-divider" /></li>
+                  <li><a class="dropdown-item" href="#">Custom Filter</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table id="customerTable" class="table admin-table align-items-center">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Contact Info</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                th:each="customer : ${customers}"
+                class="slide-in-right"
+                th:style="'animation-delay: calc(0.05s * ' + ${customer.id} + ')'"
+              >
+                <td>
+                  <span class="badge bg-light text-dark" th:text="${customer.id}"></span>
+                </td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <div class="avatar avatar-sm me-3 bg-primary">
+                      <span th:text="${#strings.substring(customer.companyName, 0, 2)}"></span>
+                    </div>
+                    <div>
+                      <span class="d-block fw-bold" th:text="${customer.companyName}"></span>
+                      <small class="text-muted" th:text="${customer.streetAddress}"></small>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div>
+                    <span th:text="${customer.city + ', ' + customer.region}"></span>
+                    <small class="d-block text-muted" th:text="${customer.country}"></small>
+                  </div>
+                </td>
+                <td>
+                  <div>
+                    <span th:text="${'Postal: ' + customer.postalCode}"></span>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge bg-success">Active</span>
+                </td>
+                <td class="text-end">
+                  <a
+                    th:href="@{/admin/customers/edit-customer(id=${customer.id})}"
+                    class="btn action-btn action-btn-edit"
+                    data-bs-toggle="tooltip"
+                    title="Edit Customer"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </a>
+                  <a
+                    th:href="@{/admin/customers/delete-customer(id=${customer.id})}"
+                    class="btn action-btn action-btn-delete"
+                    onclick="return confirm('Are you sure you want to delete this customer?')"
+                    data-bs-toggle="tooltip"
+                    title="Delete Customer"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+          <div>
+            <small class="text-muted"
+              >Showing <span th:text="${customers.size()}"></span> customers</small
+            >
+          </div>
+          <nav aria-label="Customer pagination">
+            <ul class="pagination admin-pagination pagination-sm">
+              <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+              </li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#">Next</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Toggle Button for Sidebar -->
+    <button
+      id="sidebarToggleBtn"
+      class="btn admin-btn-primary btn-primary btn-sm position-fixed bottom-0 end-0 m-3 d-lg-none"
+    >
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Success Toast Notification -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+      <div id="successToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-success text-white">
+          <i class="fas fa-check-circle me-2"></i>
+          <strong class="me-auto">Success</strong>
+          <small>Just now</small>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="toast-body">Operation completed successfully!</div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+      <div class="container">
+        <div class="row">
+          <!-- About Section -->
+          <div class="col-md-4">
+            <h5 class="mb-3">About</h5>
+            <p>
+              purelite is owned and operated by Purelite Inc., a liquor company that offers the best
+              pure beer in the market today!
+            </p>
+            <p>
+              Any questions? Our email address is
+              <a href="mailto:ask@purelite.com" class="text-light">ask@purelite.com</a>
+            </p>
+            <p>Drink Responsibly.</p>
+            <p>Credits to pureliteTM</p>
+          </div>
+          <!-- Info Section -->
+          <div class="col-md-4">
+            <h5 class="mb-3">Info</h5>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-light text-decoration-none mb-2 d-block">Search</a></li>
+              <li><a href="#" class="text-light text-decoration-none mb-2 d-block">About Us</a></li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Frequently Asked Questions</a
+                >
+              </li>
+              <li><a href="#" class="text-light text-decoration-none mb-2 d-block">Careers</a></li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Terms and Conditions</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Returns and Refunds Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Shop Our Instagram</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Pure Lite To Section -->
+          <div class="col-md-4">
+            <h5 class="mb-3">Pure Lite To</h5>
+            <div class="row">
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 1" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Ottawa, Canada</p>
+              </div>
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 2" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Toronto, Canada</p>
+              </div>
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 3" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Vancouver, Canada</p>
+              </div>
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 4" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Montreal, Canada</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4 pt-4 border-top">
+          <p class="mb-0">&copy; 2023 Pure Lite. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        // Initialize DataTable
+        $('#customerTable').DataTable({
+          responsive: true,
+          language: {
+            search: '',
+            searchPlaceholder: 'Search customers...',
+          },
+          dom: '<"top"f>rt<"bottom"ilp><"clear">',
+          pageLength: 10,
+        });
+
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(
+          document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        );
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+          return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Sidebar toggle for mobile
+        $('#sidebarToggleBtn').click(function () {
+          $('.sidebar').toggleClass('show');
+        });
+
+        // Check for success parameter in URL to show toast
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('success')) {
+          const toast = new bootstrap.Toast(document.getElementById('successToast'));
+          toast.show();
+        }
+      });
+    </script>
+    </section>
+  </body>
+</html>

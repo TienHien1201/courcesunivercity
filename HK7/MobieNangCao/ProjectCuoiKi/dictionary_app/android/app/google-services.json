@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "560761910888",
+    "project_id": "project-flutter-46693",
+    "storage_bucket": "project-flutter-46693.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:560761910888:android:4327fc011b45e5a6656ddd",
+        "android_client_info": {
+          "package_name": "com.example.dictionary_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCMQpzAkpoy9K2I-aGBvvr-lOVmSf_rRfo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:560761910888:android:b9f618ab415f9f79656ddd",
+        "android_client_info": {
+          "package_name": "com.example.fire_base"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCMQpzAkpoy9K2I-aGBvvr-lOVmSf_rRfo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

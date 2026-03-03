@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".HealthAnalysisActivity">
+
+    <!-- Smartphone interface -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Existing Metrics -->
+            <TextView
+                android:id="@+id/calories"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Calo tiêu thụ: 300 kcal"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/distance_smartphone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Quãng đường: 5.2 km"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/speed_smartphone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tốc độ: 6.5 km/h"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Training Schedule Section -->
+            <TextView
+                android:id="@+id/training_schedule_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Lịch tập luyện"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/training_daily"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Thời gian tập hàng ngày: 45 phút"
+                android:textSize="16sp"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/training_weekly"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Thời gian tập hàng tuần: 315 phút"
+                android:textSize="16sp"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/training_monthly"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Thời gian tập hàng tháng: 1260 phút"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- Workout Chart -->
+            <ImageView
+                android:id="@+id/workout_chart_image"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/images"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Enhanced Heart Rate Section -->
+            <TextView
+                android:id="@+id/heart_rate_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dữ liệu nhịp tim"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/heart_rate_avg_daily"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nhịp tim trung bình hàng ngày: 80 bpm"
+                android:textSize="16sp"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/heart_rate_per_km"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nhịp tim theo km: \nKm 1: 75 bpm\nKm 2: 78 bpm\nKm 3: 80 bpm\nKm 4: 82 bpm\nKm 5: 85 bpm"
+                android:textSize="16sp"/>
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

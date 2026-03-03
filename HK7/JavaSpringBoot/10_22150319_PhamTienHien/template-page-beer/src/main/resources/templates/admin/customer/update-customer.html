@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html
+        lang="en"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{defaut-customer/layout}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Customer</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <!-- Animate.css -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <!-- Custom CSS -->
+    <link th:href="@{/default1/css/style.css}" rel="stylesheet" />
+  </head>
+  <section layout:fragment="main-content">
+  <body class="admin-body">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h3 class="sidebar-logo">Pure Lite</h3>
+      </div>
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/dashboard">
+            <i class="fas fa-tachometer-alt"></i>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="/customers/list-customer">
+            <i class="fas fa-users"></i>
+            Customers
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            <i class="fas fa-beer"></i>
+            Products
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            <i class="fas fa-shopping-cart"></i>
+            Orders
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            <i class="fas fa-chart-bar"></i>
+            Reports
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            <i class="fas fa-cog"></i>
+            Settings
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Content -->
+    <div class="content-wrapper">
+      <div class="content-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h1 class="content-title">Update Customer</h1>
+            <nav aria-label="breadcrumb">
+              <ol class="admin-breadcrumb breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
+                <li class="breadcrumb-item">
+                  <a href="/customers/list-customer">Customer List</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Update Customer</li>
+              </ol>
+            </nav>
+          </div>
+          <a th:href="@{/customers/list-customer}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i>
+            Back to List
+          </a>
+        </div>
+      </div>
+
+      <!-- Customer Update Form Card -->
+      <div class="row">
+        <div class="col-md-8">
+          <div class="card shadow-sm fade-in">
+            <div class="card-header bg-white">
+              <h5 class="mb-0">
+                <i class="fas fa-user-edit me-2 text-primary"></i>
+                Edit Customer Information
+              </h5>
+            </div>
+            <div class="card-body">
+              <form
+                th:action="@{/customers/save-customer}"
+                th:object="${customer}"
+                method="post"
+                class="needs-validation"
+                novalidate
+              >
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="mb-4">
+                  <label for="companyName" class="form-label"
+                    >Company Name <span class="text-danger">*</span></label
+                  >
+                  <div class="input-group">
+                    <span class="input-group-text"
+                      ><i class="fas fa-building text-primary"></i
+                    ></span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="companyName"
+                      th:field="*{companyName}"
+                      required
+                      pattern=".*[a-zA-Z].*[0-9].*|.*[0-9].*[a-zA-Z].*"
+                      placeholder="Enter company name (must contain both letters and numbers)"
+                    />
+                    <div class="invalid-feedback">
+                      Tên công ty không được để trống (phải chứa cả chữ và số)
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="streetAddress" class="form-label"
+                    >Street Address <span class="text-danger">*</span></label
+                  >
+                  <div class="input-group">
+                    <span class="input-group-text"
+                      ><i class="fas fa-map-marker-alt text-primary"></i
+                    ></span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="streetAddress"
+                      th:field="*{streetAddress}"
+                      required
+                      pattern=".*[a-zA-Z].*[0-9].*|.*[0-9].*[a-zA-Z].*"
+                      placeholder="Enter street address (must contain both letters and numbers)"
+                    />
+                    <div class="invalid-feedback">
+                      Địa chỉ không được để trống (phải chứa cả chữ và số)
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-md-6">
+                    <label for="city" class="form-label"
+                      >City <span class="text-danger">*</span></label
+                    >
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="fas fa-city text-primary"></i></span>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="city"
+                        th:field="*{city}"
+                        pattern="^[a-zA-Z\s]+$"
+                        required
+                        placeholder="Enter city"
+                      />
+                      <div class="invalid-feedback">
+                        Thành phố không được để trống (chỉ chứa chữ cái)
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="region" class="form-label"
+                      >Region <span class="text-danger">*</span></label
+                    >
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="fas fa-map text-primary"></i></span>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="region"
+                        th:field="*{region}"
+                        required
+                        placeholder="Enter region"
+                      />
+                      <div class="invalid-feedback">Vùng không được để trống</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-md-6">
+                    <label for="postalCode" class="form-label"
+                      >Postal Code <span class="text-danger">*</span></label
+                    >
+                    <div class="input-group">
+                      <span class="input-group-text"
+                        ><i class="fas fa-mail-bulk text-primary"></i
+                      ></span>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="postalCode"
+                        th:field="*{postalCode}"
+                        required
+                        pattern="[0-9]{6}"
+                        placeholder="Enter 6-digit postal code"
+                      />
+                      <div class="invalid-feedback">Mã bưu điện phải có đúng 6 chữ số</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="country" class="form-label"
+                      >Country <span class="text-danger">*</span></label
+                    >
+                    <div class="input-group">
+                      <span class="input-group-text"
+                        ><i class="fas fa-globe text-primary"></i
+                      ></span>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="country"
+                        th:field="*{country}"
+                        required
+                        placeholder="Enter country"
+                      />
+                      <div class="invalid-feedback">
+                        Quốc gia không được để trống (chỉ chứa chữ cái)
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                  <a th:href="@{/admin/customers/list-customer}" class="btn btn-outline-secondary">
+                    <i class="fas fa-times me-1"></i> Cancel
+                  </a>
+                  <button
+                    type="submit"
+                    class="btn btn-primary animate__animated animate__pulse animate__infinite animate__slow"
+                  >
+                    <i class="fas fa-save me-1"></i> Save Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <!-- Customer Profile Card -->
+          <div class="card shadow-sm mb-4 fade-in">
+            <div class="card-header bg-white">
+              <h5 class="mb-0">
+                <i class="fas fa-id-card me-2 text-primary"></i>
+                Customer Profile
+              </h5>
+            </div>
+            <div class="card-body text-center">
+              <div class="avatar avatar-xl bg-primary mb-3 mx-auto">
+                <span th:text="${#strings.substring(customer.companyName, 0, 2)}"></span>
+              </div>
+              <h5 class="mb-1" th:text="${customer.companyName}"></h5>
+              <p class="text-muted mb-3">
+                <i class="fas fa-map-marker-alt me-1"></i>
+                <span th:text="${customer.city + ', ' + customer.country}"></span>
+              </p>
+              <div class="badge bg-success mb-3">Active Customer</div>
+              <p class="small text-muted">Customer ID: <span th:text="${customer.id}"></span></p>
+            </div>
+          </div>
+
+          <!-- Quick Actions Card -->
+          <div class="card shadow-sm fade-in">
+            <div class="card-header bg-white">
+              <h5 class="mb-0">
+                <i class="fas fa-bolt me-2 text-warning"></i>
+                Quick Actions
+              </h5>
+            </div>
+            <div class="card-body">
+              <div class="list-group">
+                <a href="#" class="list-group-item list-group-item-action">
+                  <i class="fas fa-envelope me-2 text-primary"></i>
+                  Send Email
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                  <i class="fas fa-history me-2 text-info"></i>
+                  View History
+                </a>
+                <a
+                  th:href="@{/customers/delete-customer(id=${customer.id})}"
+                  class="list-group-item list-group-item-action text-danger"
+                  onclick="return confirm('Are you sure you want to delete this customer?')"
+                >
+                  <i class="fas fa-trash-alt me-2"></i>
+                  Delete Customer
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Toggle Button for Sidebar -->
+    <button
+      id="sidebarToggleBtn"
+      class="btn admin-btn-primary btn-primary btn-sm position-fixed bottom-0 end-0 m-3 d-lg-none"
+    >
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Success Toast Notification -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+      <div id="successToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-success text-white">
+          <i class="fas fa-check-circle me-2"></i>
+          <strong class="me-auto">Success</strong>
+          <small>Just now</small>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="toast-body">Customer updated successfully!</div>
+      </div>
+    </div>
+
+    <!-- Error Toast Notification -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+      <div id="errorToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-danger text-white">
+          <i class="fas fa-exclamation-circle me-2"></i>
+          <strong class="me-auto">Error</strong>
+          <small>Just now</small>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="toast-body">There was an error updating the customer. Please try again.</div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+      <div class="container">
+        <div class="row">
+          <!-- About Section -->
+          <div class="col-md-4">
+            <h5 class="mb-3">About</h5>
+            <p>
+              purelite is owned and operated by Purelite Inc., a liquor company that offers the best
+              pure beer in the market today!
+            </p>
+            <p>
+              Any questions? Our email address is
+              <a href="mailto:ask@purelite.com" class="text-light">ask@purelite.com</a>
+            </p>
+            <p>Drink Responsibly.</p>
+            <p>Credits to pureliteTM</p>
+          </div>
+          <!-- Info Section -->
+          <div class="col-md-4">
+            <h5 class="mb-3">Info</h5>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-light text-decoration-none mb-2 d-block">Search</a></li>
+              <li><a href="#" class="text-light text-decoration-none mb-2 d-block">About Us</a></li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Frequently Asked Questions</a
+                >
+              </li>
+              <li><a href="#" class="text-light text-decoration-none mb-2 d-block">Careers</a></li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Terms and Conditions</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block">Privacy Policy</a>
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Returns and Refunds Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                >Shop Our Instagram</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Pure Lite To Section -->
+          <div class="col-md-4">
+            <h5 class="mb-3">Pure Lite To</h5>
+            <div class="row">
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 1" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Ottawa, Canada</p>
+              </div>
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 2" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Toronto, Canada</p>
+              </div>
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 3" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Vancouver, Canada</p>
+              </div>
+              <div class="col-6 mb-3">
+                <img src="/default1/imgs/FooterImg/Shapes.png" alt="Store 4" class="img-fluid rounded" />
+                <p class="mt-2 mb-0">Montreal, Canada</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4 pt-4 border-top">
+          <p class="mb-0">&copy; 2023 Pure Lite. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        // Form validation
+        var forms = document.querySelectorAll('.needs-validation');
+        Array.prototype.slice.call(forms).forEach(function (form) {
+          form.addEventListener(
+            'submit',
+            function (event) {
+              if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+              form.classList.add('was-validated');
+            },
+            false
+          );
+        });
+
+        // Sidebar toggle for mobile
+        $('#sidebarToggleBtn').click(function () {
+          $('.sidebar').toggleClass('show');
+        });
+
+        // Check for URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('success')) {
+          const toast = new bootstrap.Toast(document.getElementById('successToast'));
+          toast.show();
+        }
+        if (urlParams.has('error')) {
+          const toast = new bootstrap.Toast(document.getElementById('errorToast'));
+          toast.show();
+        }
+      });
+    </script>
+
+    <!-- Additional CSS for animation and styling -->
+    <style>
+      .avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        color: white;
+        font-weight: bold;
+        font-size: 24px;
+      }
+
+      .avatar-xl {
+        width: 100px;
+        height: 100px;
+        font-size: 32px;
+      }
+
+      .fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card {
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+
+      .card-header {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+        padding: 15px 20px;
+      }
+
+      .form-control:focus,
+      .input-group-text {
+        border-color: #80bdff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+      }
+    </style>
+  </section>
+  </body>
+
+</html>

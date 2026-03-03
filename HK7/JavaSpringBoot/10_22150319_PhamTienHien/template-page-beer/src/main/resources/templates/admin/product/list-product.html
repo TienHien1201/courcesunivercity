@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+
+  layout:decorate="~{defaut-customer/layout}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Management</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Animate CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/default1/css/style.css}" />
+    <style>
+      .product-card {
+        transition: all 0.3s ease;
+        height: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      .product-img-container {
+        height: 200px;
+        overflow: hidden;
+        background-color: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .product-img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+      }
+      .product-price {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #3b5d50;
+      }
+      .action-buttons {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        display: flex;
+        gap: 10px;
+      }
+      .action-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: all 0.2s;
+      }
+      .btn-edit {
+        background-color: #ffc107;
+      }
+      .btn-delete {
+        background-color: #dc3545;
+      }
+      .btn-view {
+        background-color: #17a2b8;
+      }
+      .action-btn:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <section layout:fragment="main-content">
+      <div class="container-fluid mt-4">
+        <!-- Page Header -->
+        <div class="row mb-4 animate__animated animate__fadeIn">
+          <div class="col-md-8">
+            <h2><i class="fas fa-box me-2 text-primary"></i>Product Gallery</h2>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                  <a href="#"><i class="fas fa-home"></i> Dashboard</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Products</li>
+              </ol>
+            </nav>
+          </div>
+          <div class="col-md-4 text-end">
+            <a
+              th:href="@{/admin/products/add-product}"
+              class="btn btn-primary animate__animated animate__fadeInRight"
+            >
+              <i class="fas fa-plus-circle me-1"></i> Add New Product
+            </a>
+          </div>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="row mb-4 animate__animated animate__fadeIn animate__delay-1s">
+          <div class="col-md-12">
+            <div class="card">
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-8">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="fas fa-search"></i></span>
+                      <input
+                        type="text"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Search products..."
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <select class="form-select" id="sortFilter">
+                      <option value="" selected>Sort by...</option>
+                      <option value="name">Name</option>
+                      <option value="price-asc">Price (Low to High)</option>
+                      <option value="price-desc">Price (High to Low)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="row" id="productContainer">
+          <!-- Empty state message -->
+          <div class="col-12 text-center py-5" th:if="${#lists.isEmpty(products)}">
+            <i class="fas fa-box-open fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">No products found</h4>
+            <p class="text-muted">Click the "Add New Product" button to create one.</p>
+          </div>
+
+          <!-- Product Cards -->
+          <div
+            class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item"
+            th:each="product, status : ${products}"
+            th:data-name="${product.name}"
+            th:data-price="${product.price}"
+          >
+            <div
+              class="card product-card animate__animated animate__fadeIn"
+              th:style="'animation-delay: ' + ${status.index * 0.1} + 's'"
+            >
+              <div class="product-img-container">
+                <img
+                  th:src="@{/default1/imgs/mainImg/Product.png}"
+                  class="product-img"
+                  alt="Product Image"
+                />
+              </div>
+              <div class="card-body">
+                <h5 class="card-title" th:text="${product.name}">Product Name</h5>
+                <p class="card-text text-truncate" th:text="${product.description}">
+                  Product description
+                </p>
+                <p
+                  class="product-price"
+                  th:text="'$' + ${#numbers.formatDecimal(product.price, 1, 2)}"
+                >
+                  $0.00
+                </p>
+                <div class="product-code small text-muted" th:text="'Code: ' + ${product.code}">
+                  Code: 001
+                </div>
+                <div class="action-buttons">
+                  <a
+                    th:href="@{/admin/products/update-product(id=${product.code})}"
+                    class="action-btn btn-edit"
+                    data-bs-toggle="tooltip"
+                    title="Edit"
+                    sec:authorize="!hasRole('USER')"
+                  >
+                    <i class="fas fa-edit"></i>
+                  </a>
+                  <a
+                    th:href="@{/admin/products/delete-product(id=${product.code})}"
+                    class="action-btn btn-delete"
+                    onclick="return confirm('Are you sure you want to delete this product?')"
+                    data-bs-toggle="tooltip"
+                    title="Delete"
+                    sec:authorize="!hasRole('USER')"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </a>
+                  <a
+                    th:href="@{/admin/products/detail-product(id=${product.code})}"
+                    class="action-btn btn-view"
+                    data-bs-toggle="tooltip"
+                    title="View Details"
+                  >
+                    <i class="fas fa-eye"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav
+          aria-label="Page navigation"
+          th:if="${not #lists.isEmpty(products) and products.size() > 12}"
+          class="mt-4"
+        >
+          <ul class="pagination justify-content-center">
+            <li class="page-item disabled">
+              <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+            </li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item">
+              <a class="page-link" href="#">Next</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <footer class="bg-dark text-light py-4">
+        <div class="container">
+          <div class="row">
+            <!-- About Section -->
+            <div class="col-md-4">
+              <h5 class="mb-3">About</h5>
+              <p>
+                purelite is owned and operated by Purelite Inc., a liquor company that offers the
+                best pure beer in the market today!
+              </p>
+              <p>
+                Any questions? Our email address is
+                <a href="mailto:ask@purelite.com" class="text-light">ask@purelite.com</a>
+              </p>
+              <p>Drink Responsibly.</p>
+              <p>Credits to pureliteTM</p>
+            </div>
+            <!-- Info Section -->
+            <div class="col-md-4">
+              <h5 class="mb-3">Info</h5>
+              <ul class="list-unstyled">
+                <li><a href="#" class="text-light text-decoration-none mb-2 d-block">Search</a></li>
+                <li>
+                  <a href="#" class="text-light text-decoration-none mb-2 d-block">About Us</a>
+                </li>
+                <li>
+                  <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                    >Frequently Asked Questions</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="text-light text-decoration-none mb-2 d-block">Careers</a>
+                </li>
+                <li>
+                  <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                    >Terms and Conditions</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                    >Privacy Policy</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                    >Returns and Refunds Policy</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="text-light text-decoration-none mb-2 d-block"
+                    >Shop Our Instagram</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <!-- Pure Lite To Section -->
+            <div class="col-md-4">
+              <h5 class="mb-3">Pure Lite To</h5>
+              <div class="row">
+                <div class="col-6 mb-3">
+                  <img
+                    src="/default1/imgs/FooterImg/Shapes.png"
+                    alt="Store 1"
+                    class="img-fluid rounded"
+                  />
+                  <p class="mt-2 mb-0">Ottawa, Canada</p>
+                </div>
+                <div class="col-6 mb-3">
+                  <img
+                    src="/default1/imgs/FooterImg/Shapes.png"
+                    alt="Store 2"
+                    class="img-fluid rounded"
+                  />
+                  <p class="mt-2 mb-0">Toronto, Canada</p>
+                </div>
+                <div class="col-6 mb-3">
+                  <img
+                    src="/default1/imgs/FooterImg/Shapes.png"
+                    alt="Store 3"
+                    class="img-fluid rounded"
+                  />
+                  <p class="mt-2 mb-0">Vancouver, Canada</p>
+                </div>
+                <div class="col-6 mb-3">
+                  <img
+                    src="/default1/imgs/FooterImg/Shapes.png"
+                    alt="Store 4"
+                    class="img-fluid rounded"
+                  />
+                  <p class="mt-2 mb-0">Montreal, Canada</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-4 pt-4 border-top">
+            <p class="mb-0">&copy; 2023 Pure Lite. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Bootstrap Bundle with Popper -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+      <script>
+        // Initialize tooltips
+        var tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+        var tooltipList = Array.from(tooltipTriggerList).map(function (tooltipTriggerEl) {
+          return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keyup', function () {
+          let filter = this.value.toUpperCase();
+          let items = document.querySelectorAll('.product-item');
+
+          items.forEach((item) => {
+            let name = item.getAttribute('data-name').toUpperCase();
+            let cardContent = item.textContent || item.innerText;
+
+            if (name.indexOf(filter) > -1 || cardContent.toUpperCase().indexOf(filter) > -1) {
+              item.style.display = '';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+
+        // Sorting functionality
+        document.getElementById('sortFilter').addEventListener('change', function () {
+          const container = document.getElementById('productContainer');
+          const items = Array.from(document.querySelectorAll('.product-item'));
+
+          switch (this.value) {
+            case 'name':
+              items.sort((a, b) => {
+                const nameA = a.getAttribute('data-name').toUpperCase();
+                const nameB = b.getAttribute('data-name').toUpperCase();
+                return nameA > nameB ? 1 : -1;
+              });
+              break;
+
+            case 'price-asc':
+              items.sort((a, b) => {
+                const priceA = parseFloat(a.getAttribute('data-price'));
+                const priceB = parseFloat(b.getAttribute('data-price'));
+                return priceA - priceB;
+              });
+              break;
+
+            case 'price-desc':
+              items.sort((a, b) => {
+                const priceA = parseFloat(a.getAttribute('data-price'));
+                const priceB = parseFloat(b.getAttribute('data-price'));
+                return priceB - priceA;
+              });
+              break;
+          }
+
+          // Reorder items in the DOM
+          if (this.value) {
+            items.forEach((item) => container.appendChild(item));
+          }
+        });
+      </script>
+    </section>
+  </body>
+</html>
